@@ -1,0 +1,128 @@
+2025-09-11 15:51:05 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[08006] [7] connection to server at "192.168.56.80", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections? in C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php:722
+Stack trace:
+#0 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(722): PDO->__construct('pgsql:host=192....', 'pavel', Object(SensitiveParameterValue), NULL)
+#1 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(637): yii\db\Connection->createPdoInstance()
+#2 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(1067): yii\db\Connection->open()
+#3 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(1054): yii\db\Connection->getMasterPdo()
+#4 C:\test_work\task-api\vendor\yiisoft\yii2\db\Schema.php(461): yii\db\Connection->getSlavePdo(true)
+#5 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(946): yii\db\Schema->quoteValue('migration')
+#6 C:\test_work\task-api\vendor\yiisoft\yii2\db\pgsql\Schema.php(465): yii\db\Connection->quoteValue('migration')
+#7 C:\test_work\task-api\vendor\yiisoft\yii2\db\pgsql\Schema.php(193): yii\db\pgsql\Schema->findColumns(Object(yii\db\TableSchema))
+#8 C:\test_work\task-api\vendor\yiisoft\yii2\db\Schema.php(756): yii\db\pgsql\Schema->loadTableSchema('migration')
+#9 C:\test_work\task-api\vendor\yiisoft\yii2\db\Schema.php(192): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#10 C:\test_work\task-api\vendor\yiisoft\yii2\console\controllers\MigrateController.php(370): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#11 C:\test_work\task-api\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(657): yii\console\controllers\MigrateController->getMigrationNameLimit()
+#12 [internal function]: yii\console\controllers\BaseMigrateController->actionCreate('create_task_tab...')
+#13 C:\test_work\task-api\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#14 C:\test_work\task-api\vendor\yiisoft\yii2\base\Controller.php(184): yii\base\InlineAction->runWithParams(Array)
+#15 C:\test_work\task-api\vendor\yiisoft\yii2\console\Controller.php(180): yii\base\Controller->runAction('create', Array)
+#16 C:\test_work\task-api\vendor\yiisoft\yii2\base\Module.php(555): yii\console\Controller->runAction('create', Array)
+#17 C:\test_work\task-api\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/create', Array)
+#18 C:\test_work\task-api\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/create', Array)
+#19 C:\test_work\task-api\vendor\yiisoft\yii2\base\Application.php(387): yii\console\Application->handleRequest(Object(yii\console\Request))
+#20 C:\test_work\task-api\yii(20): yii\base\Application->run()
+#21 {main}
+
+Next yii\db\Exception: SQLSTATE[08006] [7] connection to server at "192.168.56.80", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections? in C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php:648
+Stack trace:
+#0 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(1067): yii\db\Connection->open()
+#1 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(1054): yii\db\Connection->getMasterPdo()
+#2 C:\test_work\task-api\vendor\yiisoft\yii2\db\Schema.php(461): yii\db\Connection->getSlavePdo(true)
+#3 C:\test_work\task-api\vendor\yiisoft\yii2\db\Connection.php(946): yii\db\Schema->quoteValue('migration')
+#4 C:\test_work\task-api\vendor\yiisoft\yii2\db\pgsql\Schema.php(465): yii\db\Connection->quoteValue('migration')
+#5 C:\test_work\task-api\vendor\yiisoft\yii2\db\pgsql\Schema.php(193): yii\db\pgsql\Schema->findColumns(Object(yii\db\TableSchema))
+#6 C:\test_work\task-api\vendor\yiisoft\yii2\db\Schema.php(756): yii\db\pgsql\Schema->loadTableSchema('migration')
+#7 C:\test_work\task-api\vendor\yiisoft\yii2\db\Schema.php(192): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#8 C:\test_work\task-api\vendor\yiisoft\yii2\console\controllers\MigrateController.php(370): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#9 C:\test_work\task-api\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(657): yii\console\controllers\MigrateController->getMigrationNameLimit()
+#10 [internal function]: yii\console\controllers\BaseMigrateController->actionCreate('create_task_tab...')
+#11 C:\test_work\task-api\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#12 C:\test_work\task-api\vendor\yiisoft\yii2\base\Controller.php(184): yii\base\InlineAction->runWithParams(Array)
+#13 C:\test_work\task-api\vendor\yiisoft\yii2\console\Controller.php(180): yii\base\Controller->runAction('create', Array)
+#14 C:\test_work\task-api\vendor\yiisoft\yii2\base\Module.php(555): yii\console\Controller->runAction('create', Array)
+#15 C:\test_work\task-api\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/create', Array)
+#16 C:\test_work\task-api\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/create', Array)
+#17 C:\test_work\task-api\vendor\yiisoft\yii2\base\Application.php(387): yii\console\Application->handleRequest(Object(yii\console\Request))
+#18 C:\test_work\task-api\yii(20): yii\base\Application->run()
+#19 {main}
+Additional Information:
+Array
+(
+    [0] => 08006
+    [1] => 7
+    [2] => connection to server at "192.168.56.80", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+)
+
+2025-09-11 15:50:42 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_SDK_HOME' => 'C:\\Users\\pasha'
+    'ANDROID_SDK_ROOT' => 'C:\\Users\\pasha\\AppData\\Local\\Android\\Sdk'
+    'APPDATA' => 'C:\\Users\\pasha\\AppData\\Roaming'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-9H5GB88F'
+    'ComSpec' => 'C:\\Windows\\system32\\cmd.exe'
+    'cqtdeployer' => '\"C:/Program Files (x86)/CQtDeployer\\1.4\\cqtdeployer.bat\"'
+    'cqtDir' => '\"C:/Program Files (x86)/CQtDeployer\\1.4\\\"'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\pasha'
+    'JAVA_HOME' => 'C:\\Users\\pasha\\AppData\\Local\\Programs\\Microsoft\\jdk-17.0.16.8-hotspot\\'
+    'LOCALAPPDATA' => 'C:\\Users\\pasha\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-9H5GB88F'
+    'NUMBER_OF_PROCESSORS' => '12'
+    'OneDrive' => 'C:\\Users\\pasha\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\pasha\\OneDrive'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\nodejs\\;C:\\php;C:\\composer;C:\\Program Files\\7-Zip\\;C:\\Users\\pasha\\AppData\\Local\\Programs\\Microsoft\\jdk-17.0.16.8-hotspot\\bin;C:\\Users\\pasha\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\;C:\\Users\\pasha\\AppData\\Local\\Programs\\Python\\Python312\\;C:\\Program Files (x86)\\Yandex\\YandexBrowser\\Application;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\pasha\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\pasha\\.dotnet\\tools;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2021.3.2\\bin;;\"C:/Program Files (x86)/CQtDeployer\\1.4\\\";C:\\Users\\pasha\\.dotnet\\tools;C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.2.2\\bin;;C:\\Users\\pasha\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\pasha\\AppData\\Roaming\\npm;C:\\Program Files\\JetBrains\\PyCharm 2025.1.3.1\\bin;;C:\\Users\\pasha\\AppData\\Roaming\\Composer\\vendor\\bin'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD'
+    'PROCESSOR_LEVEL' => '23'
+    'PROCESSOR_REVISION' => '6801'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PROMPT' => '$P$G'
+    'PSModulePath' => 'C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PyCharm' => 'C:\\Program Files\\JetBrains\\PyCharm 2025.1.3.1\\bin;'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\Windows'
+    'TEMP' => 'C:\\Users\\pasha\\AppData\\Local\\Temp'
+    'TMP' => 'C:\\Users\\pasha\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-9H5GB88F'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-9H5GB88F'
+    'USERNAME' => 'pasha'
+    'USERPROFILE' => 'C:\\Users\\pasha'
+    'VBOX_HWVIRTEX_IGNORE_SVM_IN_USE' => '1'
+    'VBOX_MSI_INSTALL_PATH' => 'C:\\Program Files\\Oracle\\VirtualBox\\'
+    'windir' => 'C:\\Windows'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1757605842.7376
+    'REQUEST_TIME' => 1757605842
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate/create'
+        2 => 'create_task_table'
+    ]
+    'argc' => 3
+]
