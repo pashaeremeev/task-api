@@ -1,0 +1,54 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    volumes:
+      - .:/var/www 
+    networks:
+      - app-network
+    environment:
+      - DB_HOST=task-api-postgres
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+    command: /bin/bash -c "chmod +x /var/www/docker/php/start.sh && /var/www/docker/php/start.sh"
+    container_name: task-api-php
+    depends_on:
+      - postgres
+
+  # Остальные сервисы остаются без изменений
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www
+      - ./docker/nginx:/etc/nginx/conf.d
+    depends_on:
+      - php
+      - postgres
+    networks:
+      - app-network
+    container_name: task-api-nginx
+
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    container_name: task-api-postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
+    driver: bridge
