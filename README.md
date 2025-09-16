@@ -26,8 +26,23 @@ RESTful API для управления задачами, построенное
 
 3. **Запустите приложение:**
    ```bash
-   docker-compose up -d --build
+   docker compose up -d --build
    ```
+   При старте контейнера автоматически выполняются запуском docker/php/start.sh:
+   - установка зависимостей (`composer install`),
+   - применение миграций (`php yii migrate`).
+
+   ⚡ При необходимости эти шаги можно выполнить вручную:
+   ```bash
+   docker compose exec php composer install
+   docker compose exec php php yii migrate
+   ```
+
+4. **Настройте подключение к базе данных (если требуется вручную):**
+   ```bash
+   cp common/config/db.php.example common/config/db.php
+   ```
+   Отредактируйте `common/config/db.php`, указав параметры подключения (хост, порт, имя базы, логин, пароль).
 
 ---
 
@@ -151,7 +166,7 @@ curl -X DELETE http://localhost/task/1
 ## 🛑 Остановка приложения
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ---
