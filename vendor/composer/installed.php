@@ -3,7 +3,7 @@
         'name' => 'pasha/task-api',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '44a7577a7b498db34b54233b165182dcc6be5110',
+        'reference' => '8cf7eb02a0c1d01bef120e24ff1f07247683e519',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -76,7 +76,7 @@
         'pasha/task-api' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '44a7577a7b498db34b54233b165182dcc6be5110',
+            'reference' => '8cf7eb02a0c1d01bef120e24ff1f07247683e519',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

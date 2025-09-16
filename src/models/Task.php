@@ -11,14 +11,14 @@ class Task extends ActiveRecord {
     }
 
     public static function primaryKey() {
-        return ['task_id'];
+        return ['id'];
     }
 
     public function rules() {
         return [
             [['title', 'completed'], 'required'],
 
-            [['task_id'], 'integer'],
+            [['id'], 'integer'],
             [['title'], 'string'],
             [['desc'], 'string'],
             [['completed'], 'boolean'],
