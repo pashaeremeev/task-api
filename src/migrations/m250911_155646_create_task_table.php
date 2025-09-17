@@ -20,7 +20,7 @@ class m250911_155646_create_task_table extends Migration
             'desc' => $this->text(),
             'completed' => $this->boolean()->notNull()->defaultValue(false),
             'created_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
-            'updated_at' => $this->timestamp()->defaultExpression('ON UPDATE CURRENT_TIMESTAMP'),
+            'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
         ], $tableOptions);
     }
 

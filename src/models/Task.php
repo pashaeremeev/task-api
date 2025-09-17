@@ -25,6 +25,14 @@ class Task extends ActiveRecord {
             [['completed'], 'default', 'value' => false],
 
             [['created_at', 'updated_at'], 'safe'],
+
+            [['title'], 'filter', 'filter' => 'trim', 'skipOnEmpty' => true],
+            [['title'], 'filter', 'filter' => 'htmlspecialchars', 'skipOnEmpty' => true],
+
+            [['desc'], 'filter', 'filter' => 'trim', 'skipOnEmpty' => true],
+            [['desc'], 'filter', 'filter' => 'htmlspecialchars', 'skipOnEmpty' => true],
+
+
         ];
     }
 
