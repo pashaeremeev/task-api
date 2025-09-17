@@ -1,4 +1,8 @@
 /src/config/db.php
+# composer vendor dir
+/vendor
+vendor/
+**/vendor/
 
 # phpstorm project files
 .idea
@@ -22,8 +26,6 @@ nbproject
 # windows thumbnail cache
 Thumbs.db
 
-# composer vendor dir
-/vendor
 # cubrid install dir
 /cubrid
 

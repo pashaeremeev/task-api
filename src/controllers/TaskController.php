@@ -41,73 +41,42 @@ class TaskController extends ActiveController
 
     public function actionCreate() {
         $task = new Task();
-        $data = json_decode(Yii::$app->request->getRawBody(), true);
+        $task->load(Yii::$app->request->getRawBody(), '');
 
-        if (isset($data['title'])) {
-            $task->title = trim(htmlspecialchars($data['title']));
-        }
-
-        if (isset($data['desc'])) {
-            $task->desc = trim(htmlspecialchars($data['desc']));
-        }
-
-        if (isset($data['completed']) && filter_var($data['completed'], FILTER_VALIDATE_BOOLEAN)) {
-            $task->completed = $data['completed'];
-        } else {
-            $task->completed = false;
-        }
-
-        if ($task->validate() && $task->save()) {
+        if ($task->save()) {
             return $task;
-        } else {
-            return $task->getErrors();
         }
+
+        return $task->getErrors();
     }
 
-    public function actionUpdate($id) {
+    public function actionUpdate($id)
+    {
         $task = Task::findOne($id);
-
-        if ($task) {
-            $data = json_decode(Yii::$app->request->getRawBody(), true);
-
-            if (isset($data['completed']) && filter_var($data['completed'], FILTER_VALIDATE_BOOLEAN)) {
-                $task->completed = $data['completed'];
-            }
-
-            if (isset($data['title'])) {
-                $task->title =  trim(htmlspecialchars($data['title']));
-            }
-
-            if (isset($data['desc'])) {
-                $task->desc =  trim(htmlspecialchars($data['desc']));
-            }
-
-            if ($task->validate()) {
-                if ($task->update()) {
-                    return $task;
-                } else {
-                   return $task->getErrors();
-                }
-            } else {
-                return $task->getErrors();
-            }
-
-        } else {
+        if (!$task) {
             throw new NotFoundHttpException('Задача не найдена');
         }
+
+        $task->load(\Yii::$app->request->getRawBody(), '');
+
+        if ($task->save()) {
+            return $task;
+        }
+
+        return $task->getErrors();
     }
 
     public function actionDelete($id) {
         $task = Task::findOne($id);
 
-        if ($task) {
-            if ($task->delete()) {
-                return;
-            } else {
-                return $task->getErrors();
-            }
-        } else {
+        if (!$task) {
             throw new NotFoundHttpException('Задача не найдена');
         }
+
+        if ($task->delete()) {
+            return;
+        }
+
+        return $task->getErrors();
     }
 }
