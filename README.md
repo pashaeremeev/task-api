@@ -106,18 +106,12 @@ curl -X POST http://localhost/task   -H "Content-Type: application/json"   -d '{
 Пример ответа:
 ```json
 {
-    "title": "Новая задача",
-    "desc": "Описание новой задачи",
+    "title": "Task 3",
+    "desc": "Empty desc",
     "completed": false,
-    "created_at": {
-        "expression": "NOW()",
-        "params": []
-    },
-    "updated_at": {
-        "expression": "NOW()",
-        "params": []
-    },
-    "id": 4
+    "created_at": "2025-27-18T15:27:42+00:00",
+    "updated_at": "2025-27-18T15:27:42+00:00",
+    "id": 6
 }
 ```
 
@@ -136,15 +130,12 @@ curl -X PUT http://localhost/task/1   -H "Content-Type: application/json"   -d '
 Пример ответа:
 ```json
 {
-    "id": 4,
-    "title": "Новая задача 4",
-    "desc": "Описание новой задачи",
-    "completed": false,
-    "created_at": "2025-09-17 15:42:16",
-    "updated_at": {
-        "expression": "NOW()",
-        "params": []
-    }
+    "id": 6,
+    "title": "Task 3.2",
+    "desc": "Empty desc",
+    "completed": true,
+    "created_at": "2025-27-18T15:27:42+00:00",
+    "updated_at": "2025-34-18T15:34:52+00:00"
 }
 ```
 

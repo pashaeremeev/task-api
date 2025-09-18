@@ -43,6 +43,10 @@ class TaskController extends ActiveController
         $task = new Task();
         $task->load(Yii::$app->request->getRawBody(), '');
 
+        if (!$task->validate()) {
+            return $task->getErrors();
+        }
+
         if ($task->save()) {
             return $task;
         }
@@ -58,6 +62,10 @@ class TaskController extends ActiveController
         }
 
         $task->load(\Yii::$app->request->getRawBody(), '');
+
+        if (!$task->validate()) {
+            return $task->getErrors();
+        }
 
         if ($task->save()) {
             return $task;
